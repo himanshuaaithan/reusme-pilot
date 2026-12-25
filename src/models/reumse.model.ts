@@ -40,32 +40,26 @@ const resumeSchema = new mongoose.Schema<IResume>({
         {
             degree: {
                 type: String,
-                default: ''
             },
             startDate: {
                 type: Date,
-                default: ''
             },
             endDate: {
                 type: Date,
-                default: ''
             },
             description: {
                 type: String,
-                default: ''
             }
         }
     ],
     projects: [
         {
             title: {
-                type: String,
-                default: ''
+                type: String
             },
-            tackStack: [],
+            tachStack: [],
             description: {
                 type: String,
-                default: ''
             }
         }
     ]

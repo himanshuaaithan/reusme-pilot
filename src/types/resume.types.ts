@@ -28,6 +28,6 @@ export interface IResume {
     profile:IProfile;
     summery:string;
     language:ILang;
-    education:IEducation;
-    projects:Iprojects
+    education:IEducation[];
+    projects:Iprojects[]
 }
