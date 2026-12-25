@@ -42,10 +42,10 @@ const resumeSchema = new mongoose.Schema<IResume>({
                 type: String,
             },
             startDate: {
-                type: Date,
+                type: String,
             },
             endDate: {
-                type: Date,
+                type: String,
             },
             description: {
                 type: String,
