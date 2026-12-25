@@ -24,3 +24,10 @@ export interface ILoginBody {
     email: string,
     password: string
 }
+
+export interface IDecoded {
+    email: string
+    id: string,
+    iat: number,
+    exp: number
+}
