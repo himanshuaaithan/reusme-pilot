@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifyToken } from "@/lib/jwtToken";
+import { verifyToken } from "@/middelware/jwtToken";
 import userModel from "@/models/user.model";
 import { connectToDb } from "@/lib/db";
 

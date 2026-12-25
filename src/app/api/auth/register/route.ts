@@ -2,7 +2,7 @@ import { IRegisterBody } from "@/types/user.types";
 import { NextRequest, NextResponse } from "next/server";
 import userModel from "@/models/user.model";
 import { connectToDb } from "@/lib/db";
-import { genrateToken } from "@/lib/jwtToken";
+import { genrateToken } from "@/middelware/jwtToken";
 
 export async function POST(req: NextRequest) {
 
