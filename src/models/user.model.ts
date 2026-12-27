@@ -15,6 +15,10 @@ const userSchema = new mongoose.Schema<IUser>({
         type: String,
         required: true,
     },
+    role: {
+        type: String,
+        required: true
+    },
     phoneNo: {
         type: String,
     },

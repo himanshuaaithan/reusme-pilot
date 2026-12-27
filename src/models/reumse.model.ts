@@ -30,11 +30,7 @@ const resumeSchema = new mongoose.Schema<IResume>({
         default: ''
     },
     language: {
-        skills: [],
-        description: {
-            type: String,
-            default: ''
-        }
+        skills: []
     },
     education: [
         {

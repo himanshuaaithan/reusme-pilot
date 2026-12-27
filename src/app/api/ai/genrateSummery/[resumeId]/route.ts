@@ -8,7 +8,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ re
     try {
         connectToDb()
 
-        const { resumeId, } = await params
+        const { resumeId } = await params
 
 
         const role = req.nextUrl.searchParams.get('role')

@@ -1,5 +1,6 @@
 
 export interface IUser {
+    role:string
     name: string;
     email: string;
     password: string;
@@ -8,10 +9,12 @@ export interface IUser {
     updateAtDate?: Date;
     profilePic?: string;
 
+
     validatePassword(password: string): Promise<boolean>
 }
 
 export interface IRegisterBody {
+    role: string;
     name: string;
     email: string;
     password: string;
