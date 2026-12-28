@@ -4,6 +4,7 @@ import React, { useEffect } from 'react'
 import { UseSelector, UseDispatch, useSelector, useDispatch } from 'react-redux'
 import { addUser } from '@/store/userSlice'
 import { useParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 
 
 
@@ -11,6 +12,8 @@ type Props = {}
 
 const page = (props: Props) => {
     const user = useSelector((state: any) => state.user.user)
+
+    const router = useRouter()
 
     const params = useParams
 
@@ -25,7 +28,6 @@ const page = (props: Props) => {
         userFatch()
     }, [])
 
-    console.log(user)
 
 
     if (user === null) {
@@ -40,13 +42,15 @@ const page = (props: Props) => {
             params: { role: user.data.role }
         })
 
-        console.log(response.data)
+        console.log( `this is resuem response ------>`,response.data.data._id)
 
+        router.push(`/ui/dashboard/Summery/${response.data.data._id}`)
     }
 
     return (
-        <div>
-            <button className='bg-amber-600' onClick={() => { createResume() }}>create resume</button>
+        <div className='flex justify-center items-center h-screen flex-col'>
+            <h1 className='text-4xl font-extrabold'>resume pilot is here </h1>
+            <button className='bg-amber-600 p-1 rounded-2xl  hover:cursor-pointer mt-5'   onClick={() => { createResume() }}>Create Resume</button>
         </div>
     )
 }
