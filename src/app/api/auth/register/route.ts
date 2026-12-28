@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
 
         connectToDb()
 
-        const { name, email, password }: IRegisterBody = await req.json()
+        const { name, email, password, role }: IRegisterBody = await req.json()
 
         const isUserAlreadyExits = await userModel.findOne({ email })
 
@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
             })
         }
 
-        const user = await userModel.create({ name, email, password })
+        const user = await userModel.create({ name, email, password, role })
 
         await user.save()
 
