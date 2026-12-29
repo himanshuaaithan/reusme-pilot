@@ -8,7 +8,6 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ resu
 
         connectToDb();
 
-        const { resumeId } = await params
         const role = req.nextUrl.searchParams.get('role')
 
 
@@ -25,6 +24,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ resu
         }, { status: 200 })
 
     } catch (error) {
+        console.log(error)
+        return NextResponse.json({
+            success: false,
+            message: 'something went worng'
+        }, { status: 500 })
 
     }
 

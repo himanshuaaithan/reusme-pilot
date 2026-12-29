@@ -8,9 +8,6 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ resu
     try {
         connectToDb()
 
-        const { resumeId } = await params
-
-
         const role = req.nextUrl.searchParams.get('role')
 
         const promt = `
