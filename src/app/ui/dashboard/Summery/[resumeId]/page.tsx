@@ -7,12 +7,13 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useEffect } from 'react'
 import { UseDispatch } from 'react-redux'
 import { addUser } from '@/store/userSlice'
+import { useRouter } from 'next/navigation'
 
 
 type Props = {}
 
 const page = (props: Props) => {
-
+    const router = useRouter()
     const dispatch = useDispatch()
     const params = useParams()
     const resumeId = params.resumeId
@@ -35,6 +36,9 @@ const page = (props: Props) => {
             summery: summery
         })
         console.log(resume)
+        router.push(`/ui/dashboard/skills/${resumeId}`)
+
+
     }
 
     async function genrateSummeryWithAi() {

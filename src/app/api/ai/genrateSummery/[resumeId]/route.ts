@@ -14,8 +14,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ resu
         const role = req.nextUrl.searchParams.get('role')
 
         const promt = `
-        this is the role ${role} of user make a strong summery for the user based on 2026-27 year's 
-        summery under 30 word use strong vacublary that it 
+        Generate a professional, concise, ATS-friendly resume summary for this job role: ${role}
         `
         const respone = await aiMsg(promt)
 

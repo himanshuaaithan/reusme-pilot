@@ -44,7 +44,7 @@ const page = (props: Props) => {
 
         console.log( `this is resuem response ------>`,response.data.data._id)
 
-        router.push(`/ui/dashboard/Summery/${response.data.data._id}`)
+        router.push(`/ui/dashboard/summery/${response.data.data._id}`)
     }
 
     return (

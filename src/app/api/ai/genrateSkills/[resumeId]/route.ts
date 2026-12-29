@@ -2,7 +2,7 @@ import { connectToDb } from "@/lib/db";
 import { aiMsg } from "@/middelware/ai.chat";
 import { NextRequest, NextResponse } from "next/server";
 
-export async function PATCH(req: NextRequest, { params }: { params: Promise<{ resumeId: string }> }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ resumeId: string }> }) {
 
     try {
 
@@ -13,7 +13,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ re
 
 
         const prompt = `
-        this is the user role define skill based on the role , the role is ${role}
+        GeneraGenerate relevant technical skills for this job role: ${role}
+        Return only a valid JSON array.
         `
         const respone = await aiMsg(prompt)
 
