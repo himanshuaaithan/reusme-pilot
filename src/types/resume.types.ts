@@ -4,7 +4,7 @@ export interface IProfile {
     name:string;
     email:string;
     gitHub:string;
-    linkedIn:string;
+    linkedIn?:string;
 }
 export interface ILang {
     skills:[];

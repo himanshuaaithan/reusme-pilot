@@ -4,10 +4,12 @@ import React, { useEffect, useEffectEvent, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { useDispatch, useSelector } from 'react-redux'
 import { addUser } from '@/store/userSlice'
+import { useRouter } from 'next/navigation'
+
 type Props = {}
 
 const page = (props: Props) => {
-
+    const router = useRouter()
     const dispatch = useDispatch()
     const params = useParams()
     const resumeId = params.resumeId
@@ -48,6 +50,8 @@ const page = (props: Props) => {
         })
 
         console.log(`this is skillss update response ------------>`, resume)
+
+        router.push(`/ui/dashboard/education/${resumeId}`)
     }
     async function generateSkill() {
         console.log('skills creating ---->')
