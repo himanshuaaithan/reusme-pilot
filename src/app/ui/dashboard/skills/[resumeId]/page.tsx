@@ -65,27 +65,33 @@ const page = (props: Props) => {
 
 
     return (
-        <div>
-            <form onSubmit={(e) => { submitHandler(e) }}>
-                <input value={skill} onChange={(e) => { setSkill(e.target.value) }} type="text" placeholder='enter you lang' />
-                <button>add lang</button>
-            </form>
+        <main className='flex min-h-screen items-center justify-center bg-white px-4 py-12 text-black'>
+            <div className='w-full max-w-xl rounded-2xl border border-neutral-200 p-6 shadow-lg sm:p-8'>
+                <h1 className='text-3xl font-extrabold'>Skills</h1>
+                <p className='mt-1 mb-6 text-neutral-500'>Add your skills one by one, or generate them with AI.</p>
 
-            <div>
-                {lang?.map((item, idx) => {
-                    return <h1>{item}<span className='bg-red-500' onClick={() => { deltelang(idx), console.log(idx) }} >cut</span></h1>
-                })}
-            </div>
+                <form onSubmit={(e) => { submitHandler(e) }} className='flex gap-2'>
+                    <input value={skill} onChange={(e) => { setSkill(e.target.value) }} className='min-w-0 flex-1 rounded-lg border border-neutral-300 px-4 py-3 outline-none placeholder:text-neutral-400 focus:border-black focus:ring-1 focus:ring-black' type="text" aria-label='Skill' placeholder='e.g. JavaScript' />
+                    <button className='rounded-lg bg-black px-6 font-semibold text-white hover:cursor-pointer hover:bg-neutral-800 active:scale-95'>Add</button>
+                </form>
 
-            <div>
-                <button onClick={() => { skillUpdate() }} className='bg-orange-400 p-1 '>add skill in rseume</button>
+                <div className='mt-5 flex min-h-24 flex-wrap content-start gap-2 rounded-lg border border-dashed border-neutral-300 p-3'>
+                    {lang?.length === 0 && <p className='m-auto text-sm text-neutral-400'>No skills added yet</p>}
+                    {lang?.map((item, idx) => {
+                        return (
+                            <span key={idx} className='flex h-fit items-center gap-2 rounded-full border border-black py-1 pl-4 pr-2 text-sm font-medium'>
+                                {item}
+                                <button type='button' aria-label={`Remove ${item}`} className='flex h-5 w-5 items-center justify-center rounded-full bg-black text-xs text-white hover:cursor-pointer' onClick={() => { deltelang(idx), console.log(idx) }}>✕</button>
+                            </span>
+                        )
+                    })}
+                </div>
+
+                <button onClick={() => { skillUpdate() }} className='mt-6 w-full rounded-lg bg-black py-3 font-semibold text-white transition hover:cursor-pointer hover:bg-neutral-800 active:scale-95'>Add skills to resume</button>
+                <button onClick={() => { generateSkill() }} className='mt-3 w-full rounded-lg border border-black bg-white py-3 font-semibold text-black transition hover:cursor-pointer hover:bg-neutral-100 active:scale-95'>Generate with AI</button>
             </div>
-            <div>
-                <button onClick={() => { generateSkill() }} className='bg-blue-600 p-1 '>genrate skill </button>
-            </div>
-        </div>
+        </main>
     )
 }
 
 export default page
-

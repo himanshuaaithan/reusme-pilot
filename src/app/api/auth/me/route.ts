@@ -37,7 +37,12 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({
             success: true,
             message: 'user found successfully',
-            data: user
+            data: {
+                _id: user._id,
+                email: user.email,
+                name: user.name,
+                role: user.role
+            }
         }, {
             status: 200
         })

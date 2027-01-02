@@ -31,12 +31,23 @@ export async function POST(req: NextRequest) {
         const response = NextResponse.json({
             success: true,
             message: 'user register successfully',
-            data: user
+            data: {
+                _id:user._id,
+                email:user.email,
+                name:user.name,
+                role:user.role
+            }
         })
 
         const token = await genrateToken(user.email, user._id)
 
-        response.cookies.set('token', token)
+        response.cookies.set('token', token, {
+            httpOnly: true,
+            sameSite: 'lax',
+            secure: process.env.NODE_ENV === 'production',
+            path: '/',
+            maxAge: 60 * 60 * 24 * 7,
+        })
 
         return response
 

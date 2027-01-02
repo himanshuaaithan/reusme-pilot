@@ -3,7 +3,7 @@ import { aiMsg } from "@/middelware/ai.chat";
 import resumeModel from "@/models/reumse.model";
 import { NextRequest, NextResponse } from "next/server";
 
-export async function GET(req: NextRequest, { params }: { params: Promise<{ resumeId: string, role: string }> }) {
+export async function GET(req: NextRequest) {
 
     try {
         connectToDb()

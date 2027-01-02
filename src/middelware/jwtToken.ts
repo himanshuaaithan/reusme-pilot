@@ -13,7 +13,9 @@ export async function genrateToken(email: string, _id: mongoose.Types.ObjectId) 
 }
 
 export async function verifyToken<T>(token: string) {
-
-    const decoded = Jwt.verify(token, process.env.JWT!);
-    return decoded.id
+    const decoded = Jwt.verify(token, process.env.JWT!)
+    if (typeof decoded === 'string') {
+        throw new Error('Invalid token payload')
+    }
+    return decoded.id as string
 }

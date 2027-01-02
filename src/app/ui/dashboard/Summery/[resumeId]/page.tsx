@@ -49,20 +49,21 @@ const page = (props: Props) => {
     }
 
     return (
-        <div className='flex flex-col justify-center items-center h-screen'>
-            <div>
-                <form className='' onSubmit={(e) => { submitHandler(e) }}>
-                    <textarea value={summery} onChange={(e) => { setSummery(e.target.value) }} className="h-50 w-100 border"
-                        placeholder="summery...."></textarea>
+        <main className='flex min-h-screen items-center justify-center bg-white px-4 py-12 text-black'>
+            <div className='w-full max-w-xl rounded-2xl border border-neutral-200 p-6 shadow-lg sm:p-8'>
+                <h1 className='text-3xl font-extrabold'>Summary</h1>
+                <p className='mt-1 mb-6 text-neutral-500'>Write a short intro about yourself, or generate one with AI.</p>
 
-                    <div className='gap-5  '>
-                        <button className='bg-amber-600 p-1 rounded-2xl  hover:cursor-pointer'>add summery</button>
-                    </div>
+                <form onSubmit={(e) => { submitHandler(e) }}>
+                    <textarea value={summery} onChange={(e) => { setSummery(e.target.value) }} className='h-48 w-full resize-y rounded-lg border border-neutral-300 p-4 outline-none placeholder:text-neutral-400 focus:border-black focus:ring-1 focus:ring-black'
+                        aria-label='Summary' placeholder='Write your summary here...'></textarea>
+
+                    <button className='mt-4 w-full rounded-lg bg-black py-3 font-semibold text-white transition hover:cursor-pointer hover:bg-neutral-800 active:scale-95'>Add summary</button>
                 </form>
 
-                <div><button onClick={() => { console.log('genrate ai '), genrateSummeryWithAi() }} className='bg-blue-600 hover:cursor-pointer mt-4 p-1 rounded-2xl active:scale-95'>Generate summery</button></div>
+                <button onClick={() => { console.log('genrate ai '), genrateSummeryWithAi() }} className='mt-3 w-full rounded-lg border border-black bg-white py-3 font-semibold text-black transition hover:cursor-pointer hover:bg-neutral-100 active:scale-95'>Generate with AI</button>
             </div>
-        </div>
+        </main>
     )
 }
 
