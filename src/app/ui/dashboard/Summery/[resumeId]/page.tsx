@@ -24,7 +24,7 @@ const page = (props: Props) => {
     useEffect(() => {
         async function userFatch() {
             console.log(`useEffect funvtion call`)
-            const response = await axios.get('http://localhost:3000/api/auth/me');
+            const response = await axios.get('https://resumepilot-pgi3.onrender.com/api/auth/me');
             dispatch(addUser(response.data))
         }
         userFatch()
@@ -32,7 +32,7 @@ const page = (props: Props) => {
 
     async function submitHandler(e: any) {
         e.preventDefault()
-        const resume = await axios.post(`http://localhost:3000/api/resume/updateResume/${resumeId}`, {
+        const resume = await axios.post(`https://resumepilot-pgi3.onrender.com/api/resume/updateResume/${resumeId}`, {
             summery: summery
         })
         console.log(resume)
@@ -42,7 +42,7 @@ const page = (props: Props) => {
     }
 
     async function genrateSummeryWithAi() {
-        const response = await axios.get(`http://localhost:3000/api/ai/genrateSummery/${resumeId}`, {
+        const response = await axios.get(`https://resumepilot-pgi3.onrender.com/api/ai/genrateSummery/${resumeId}`, {
             params: { role: user.data.role }
         })
         setSummery(response.data.data)

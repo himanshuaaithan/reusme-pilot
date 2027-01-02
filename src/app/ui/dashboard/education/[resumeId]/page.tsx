@@ -20,7 +20,7 @@ const page = (props: Props) => {
         e.preventDefault()
 
         console.log('resume is updateing now')
-        const resume = await axios.post(`http://localhost:3000/api/resume/updateResume/${resumeId}`, {
+        const resume = await axios.post(`https://resumepilot-pgi3.onrender.com/api/resume/updateResume/${resumeId}`, {
             education: {
                 degree: degree,
                 startDate: startDate,
@@ -38,7 +38,7 @@ const page = (props: Props) => {
 
     async function generateDescription() {
         console.log('ai creating respone ')
-        const response = await axios.post(`http://localhost:3000/api/ai/educationDescription`, {
+        const response = await axios.post(`https://resumepilot-pgi3.onrender.com/api/ai/educationDescription`, {
             education: {
                 degree: degree
             }

@@ -19,7 +19,7 @@ const page = (props: Props) => {
     async function submitHandler(e: any) {
         e.preventDefault()
 
-        const resume = await axios.post(`http://localhost:3000/api/resume/updateResume/${resumeId}`, {
+        const resume = await axios.post(`https://resumepilot-pgi3.onrender.com/api/resume/updateResume/${resumeId}`, {
             profile: {
                 name: name,
                 email: email,

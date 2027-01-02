@@ -51,7 +51,7 @@ function ResumeContent() {
 
   useEffect(() => {
     async function fatchedData() {
-      const response = await axios.get(`http://localhost:3000/api/resume/resumeFatch/${resumeId}`)
+      const response = await axios.get(`https://resumepilot-pgi3.onrender.com/api/resume/resumeFatch/${resumeId}`)
       setData(response.data.data)
     }
 

@@ -53,7 +53,7 @@ const page = (props: Props) => {
     async function createResume() {
 
         console.log(`create resume api call from dashboard`)
-        const response = await axios.post('http://localhost:3000/api/resume/createResume', {
+        const response = await axios.post('https://resumepilot-pgi3.onrender.com/api/resume/createResume', {
             params: { role: user.data.role }
         })
 

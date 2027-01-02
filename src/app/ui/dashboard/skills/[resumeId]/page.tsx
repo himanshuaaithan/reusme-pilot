@@ -23,7 +23,7 @@ const page = (props: Props) => {
     useEffect(() => {
         async function userFatch() {
             console.log(`useEffect funvtion call`)
-            const response = await axios.get('http://localhost:3000/api/auth/me');
+            const response = await axios.get('https://resumepilot-pgi3.onrender.com/api/auth/me');
             dispatch(addUser(response.data))
         }
         userFatch()
@@ -43,7 +43,7 @@ const page = (props: Props) => {
 
     async function skillUpdate() {
 
-        const resume = await axios.post(`http://localhost:3000/api/resume/updateResume/${resumeId}`, {
+        const resume = await axios.post(`https://resumepilot-pgi3.onrender.com/api/resume/updateResume/${resumeId}`, {
             language: {
                 skills: lang
             }
@@ -55,7 +55,7 @@ const page = (props: Props) => {
     }
     async function generateSkill() {
         console.log('skills creating ---->')
-        const response = await axios.get(`http://localhost:3000/api/ai/genrateSkills/${resumeId}`, {
+        const response = await axios.get(`https://resumepilot-pgi3.onrender.com/api/ai/genrateSkills/${resumeId}`, {
             params: { role: user.data.role }
         })
 
