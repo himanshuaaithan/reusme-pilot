@@ -22,7 +22,7 @@ const page = (props: Props) => {
         setError('')
 
         try {
-            const response = await axios.post('/api/auth/login', { email, password })
+            const response = await axios.post('https://resumepilot-pgi3.onrender.com/api/auth/login', { email, password })
 
             dispatch(addUser(response.data))
             router.replace('/ui/dashboard/homepage')
